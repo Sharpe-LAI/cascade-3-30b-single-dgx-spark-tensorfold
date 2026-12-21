@@ -1,0 +1,30 @@
+Third-party notices
+
+TensorFold engine
+  https://github.com/ashhart/TensorFold
+  Apache License 2.0. The Docker image includes the upstream LICENSE, NOTICE,
+  THIRD_PARTY_NOTICES.md, and LICENSES directory from the pinned release.
+
+Zig toolchain
+  https://ziglang.org/
+  Downloaded and SHA-256 verified during the image build; retain its license.
+
+NVIDIA PyTorch base image
+  https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch
+  NVIDIA software and container terms apply.
+
+Nemotron-Labs Cascade-3 30B-A3B (ModelOpt NVFP4 conversion)
+  https://huggingface.co/sharpe-nl/Nemotron-Labs-Cascade-3-30B-A3B-NVFP4
+  Quantized from the official NVIDIA checkpoint
+  https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+  OpenMDW License Agreement, version 1.1 (openmdw-1.1). Weights are downloaded
+  separately and are not redistributed in this Git repository.
+
+Optional external drafter
+  Cascade-3 has no official drafter. DRAFTS=dflash2 requires a user-supplied
+  DFlash-2 drafter (set DRAFTER_ID/DRAFTER_REVISION); it is not qualified on GB10.
+
+Technical references consulted
+  https://github.com/AlexanderYW/NemoChonk-Nano-95B-A7B-Single-DGX-Spark-TensorFold
+  https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold
+  https://github.com/Sharpe-LAI/mistral-5-nano-single-dgx-spark-tensorfold
