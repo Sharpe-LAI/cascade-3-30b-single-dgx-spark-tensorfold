@@ -222,7 +222,7 @@ class RepositoryTests(unittest.TestCase):
     def test_offline_bundle_roundtrip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            revision = "c5bdaeb08d8ba65f92efc5490ee940f204aadfcb"
+            revision = "984a587ffbf8447c80691516026e51fbd80ca9b8"
             cache = root / "hf"
             repository = cache / "hub/models--sharpe-nl--Nemotron-Labs-Cascade-3-30B-A3B-NVFP4"
             snapshot = repository / "snapshots" / revision
@@ -333,7 +333,7 @@ raise SystemExit(1)
     def test_offline_bundle_preserves_symlinks(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            revision = "c5bdaeb08d8ba65f92efc5490ee940f204aadfcb"
+            revision = "984a587ffbf8447c80691516026e51fbd80ca9b8"
             cache = root / "hf"
             repository = cache / "hub/models--sharpe-nl--Nemotron-Labs-Cascade-3-30B-A3B-NVFP4"
             blobs = repository / "blobs"
@@ -485,7 +485,7 @@ raise SystemExit(1)
     def test_prepare_cache_dir_override(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            revision = "c5bdaeb08d8ba65f92efc5490ee940f204aadfcb"
+            revision = "984a587ffbf8447c80691516026e51fbd80ca9b8"
             cache = root / "custom-cache"
             snapshot = cache / "hub/models--sharpe-nl--Nemotron-Labs-Cascade-3-30B-A3B-NVFP4/snapshots" / revision
             snapshot.mkdir(parents=True)
@@ -518,7 +518,7 @@ raise SystemExit(1)
     def test_prepare_download_interrupt_message(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            revision = "c5bdaeb08d8ba65f92efc5490ee940f204aadfcb"
+            revision = "984a587ffbf8447c80691516026e51fbd80ca9b8"
             cache = root / "cache"
             snapshot = cache / "hub/models--sharpe-nl--Nemotron-Labs-Cascade-3-30B-A3B-NVFP4/snapshots" / revision
             snapshot.mkdir(parents=True)
@@ -673,14 +673,14 @@ raise SystemExit(1)
             text=True,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        # 1M fits at x1 with the 16 GiB default (53.5 GB) and the 8 GiB sweep
-        # cache (45.5 GB); the tie breaks toward the default, so 16 GiB wins.
+        # 1M fits at x1 with the 16 GiB default (52.9 GB) and the 8 GiB sweep
+        # cache (44.9 GB); the tie breaks toward the default, so 16 GiB wins.
         self.assertIn("Recommended: 1M context, x1, 16 GiB cache", result.stdout)
 
     def test_check_memory_sweeps_prompt_cache(self) -> None:
         # The report must vary the prompt-cache budget (8 and 32 GiB) at a fixed
         # context/concurrency. At a 67 GB target the 32 GiB cache must not fit at
-        # the 1M context (69.5 GB) but must fit at 256K (65.0 GB).
+        # the 1M context (68.9 GB) but must fit at 256K (64.4 GB).
         result = subprocess.run(
             [sys.executable, str(ROOT / "scripts/check_memory.py"), "--target-gb", "67", "--no-prompt"],
             cwd=ROOT,
@@ -825,7 +825,7 @@ raise SystemExit(1)
         # image build when Docker is present, instead of refusing outright.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            revision = "c5bdaeb08d8ba65f92efc5490ee940f204aadfcb"
+            revision = "984a587ffbf8447c80691516026e51fbd80ca9b8"
             cache = make_complete_model_cache(root, revision)
             bin_dir = root / "bin"
             bin_dir.mkdir()
@@ -879,7 +879,7 @@ raise SystemExit(1)
         # Without Docker the script must fail with a clear, actionable message.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            revision = "c5bdaeb08d8ba65f92efc5490ee940f204aadfcb"
+            revision = "984a587ffbf8447c80691516026e51fbd80ca9b8"
             cache = make_complete_model_cache(root, revision)
             env = os.environ.copy()
             env.update(

@@ -9,7 +9,7 @@ The estimates separate weights, KV cache, prompt cache, drafter, runtime
 overhead, and system reserve. They are planning estimates, not a guarantee:
 actual usage depends on the runtime, driver, and workload. This recipe serves
 the ModelOpt NVFP4 conversion, so the weights term is the packed NVFP4 size
-(~19.5 GiB), not the official BF16 checkpoint (~58.8 GiB). Cascade-3 is a
+(~18.9 GiB), not the official BF16 checkpoint (~58.8 GiB). Cascade-3 is a
 hybrid Mamba-attention MoE, so only its attention layers contribute a
 context-scaled KV cache; the Mamba layers add a fixed per-stream recurrent
 state that is not modelled here. Calibrate against a real Spark before relying
@@ -25,8 +25,8 @@ from pathlib import Path
 
 # Memory model estimates for Nemotron-Labs Cascade-3 30B-A3B (ModelOpt NVFP4) on
 # TensorFold (GB10 / SM12.1).
-WEIGHTS_GB = 19.5  # resident checkpoint size estimate (NVFP4 packed weights + scales,
-                   # ~19.5 GiB on disk; assumes the engine keeps NVFP4 rows packed at the
+WEIGHTS_GB = 18.9  # resident checkpoint size estimate (NVFP4 packed weights + scales,
+                   # ~18.9 GiB on disk; assumes the engine keeps NVFP4 rows packed at the
                    # default checkpoint precision rather than expanding them to bf16)
 # KV cache bytes per token = 2 * attention_layers * kv_heads * head_dim * bytes_per_element.
 # Cascade-3 (nemotron_h) is a 52-layer hybrid: 23 Mamba, 23 MoE, 6 attention. Only the

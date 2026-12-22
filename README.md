@@ -67,7 +67,7 @@ DRY_RUN=1 ./start.sh
 - The API listens on `0.0.0.0:18300` and is reachable at `http://<spark-address>:18300/v1`
   **when an API key is supplied**. The local health check uses `http://127.0.0.1:18300`.
 - The first build is slow because it compiles the SM12.1 CUDA kernels.
-- The checkpoint is approximately **19.5 GiB** on disk (NVFP4).
+- The checkpoint is approximately **18.9 GiB** on disk (NVFP4).
 
 ## Uninstall
 
@@ -81,7 +81,7 @@ this recipe — **other Hugging Face models in the same cache are never removed*
 ./uninstall.sh --yes        # skip the confirmation prompt
 ```
 
-Options: `--keep-weights` keeps the ~19.5 GiB download for a later reinstall; `--keep-image`
+Options: `--keep-weights` keeps the ~18.9 GiB download for a later reinstall; `--keep-image`
 keeps the Docker image. The CUDA kernel cache and any offline bundle files/directories are left
 in place; the script prints their locations for optional manual cleanup.
 
@@ -109,7 +109,7 @@ Select another file explicitly with `MODEL_CONFIG=/path/to/file ./start.sh`.
 | Setting | Default | Notes |
 |---|---|---|
 | `MODEL_ID` | `sharpe-nl/Nemotron-Labs-Cascade-3-30B-A3B-NVFP4` | ModelOpt NVFP4 conversion of the official Cascade-3 checkpoint (see the compatibility note). |
-| `MODEL_REVISION` | `c5bdaeb08d8ba65f92efc5490ee940f204aadfcb` | Pinned snapshot; empty follows cached `main`. |
+| `MODEL_REVISION` | `984a587ffbf8447c80691516026e51fbd80ca9b8` | Pinned snapshot; empty follows cached `main`. |
 | `DRAFTS` | `0` | `0` plain decode (default — no MTP head, no drafter) · `dflash2` opt-in external drafter. |
 | `DRAFTER_ID` | empty | No official Cascade-3 drafter; set only with `DRAFTS=dflash2`. |
 | `DRAFTER_REVISION` | empty | Drafter snapshot revision. |
@@ -160,7 +160,7 @@ context/concurrency, since the KV cache and prompt cache compete for the same me
 recommendation normally stays on the default cache budget; because Cascade-3's KV cache is
 small (only 6 of its 52 layers are attention), at a tight target a reduced-cache sweep entry
 can become the largest fitting context.
-The estimate separates weights (the NVFP4 packed size, ~19.5 GiB), KV cache, prompt cache,
+The estimate separates weights (the NVFP4 packed size, ~18.9 GiB), KV cache, prompt cache,
 drafter, runtime overhead, and system reserve.
 
 ```bash

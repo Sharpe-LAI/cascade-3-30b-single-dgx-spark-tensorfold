@@ -39,7 +39,7 @@ unset _line _key _value CONFIG_FILE
 # config.json with no quantization block), so this recipe points at the NVFP4
 # conversion below. Override MODEL_ID/MODEL_REVISION deliberately.
 MODEL_ID="${MODEL_ID:-sharpe-nl/Nemotron-Labs-Cascade-3-30B-A3B-NVFP4}"
-MODEL_REVISION="${MODEL_REVISION:-c5bdaeb08d8ba65f92efc5490ee940f204aadfcb}"
+MODEL_REVISION="${MODEL_REVISION:-984a587ffbf8447c80691516026e51fbd80ca9b8}"
 
 # Cascade-3 has no built-in MTP head and no official drafter, so plain decode is
 # the only qualified mode. 0 disables drafting. dflash2 is kept as an opt-in for a
