@@ -391,16 +391,44 @@ pass it with `--api-key` or export `TENSORFOLD_API_KEY` first.
 
 ## Measured results
 
-No benchmark results yet. This development environment has no Docker or NVIDIA GPU, so no
-target run has been performed for Cascade-3. On a DGX Spark, start the server and run
-`python3 tools/benchmark.py`, then paste the generated Markdown tables here.
+On a DGX Spark / GX10 serving the NVFP4 Cascade-3 checkpoint at revision `d720a9d3`
+(ModelOpt NVFP4, 18.88 GiB) with the default serving settings (temperature 1.0, top_p 0.95,
+thinking on, top_k 20, drafting off). Tables measured with `tools/benchmark.py`. Aggregate
+is total completion tokens divided by wall time; per-stream is aggregate divided by
+concurrency; TTFT is the mean time to the first streamed content/reasoning token. Prefill
+tok/s is prompt tokens divided by TTFT. Decode results use the median of `--runs`; prefill
+results use the median of `--prefill-runs`. If usage is omitted by a compatible server,
+whitespace token count is a fallback. TensorFold drafting state is selected per request;
+vLLM drafting state must be configured on its endpoint.
 
-Measurement notes for when results are added: measured with `tools/benchmark.py`. Aggregate is
-total completion tokens divided by wall time; per-stream is aggregate divided by concurrency;
-TTFT is the mean time to the first streamed content/reasoning token. Prefill tok/s is prompt
-tokens divided by TTFT. Results use the median of `--runs`. If usage is omitted by a
-compatible server, whitespace token count is a fallback. TensorFold drafting state is selected
-per request; vLLM drafting state must be configured on its endpoint.
+### Decode — Prose
+
+| Concurrency | Aggregate tok/s | Per-stream tok/s | TTFT |
+|---:|---:|---:|---:|
+| ×1 | 55.4 | 55.4 | 29 ms |
+| ×2 | 87.3 | 43.7 | 43 ms |
+| ×3 | 114.4 | 38.1 | 58 ms |
+| ×4 | 138.5 | 34.6 | 70 ms |
+
+### Decode — Python
+
+| Concurrency | Aggregate tok/s | Per-stream tok/s | TTFT |
+|---:|---:|---:|---:|
+| ×1 | 55.4 | 55.4 | 29 ms |
+| ×2 | 88.1 | 44.0 | 42 ms |
+| ×3 | 114.0 | 38.0 | 57 ms |
+| ×4 | 137.7 | 34.4 | 69 ms |
+
+### Prefill
+
+| Context | Prefill tok/s | TTFT | Prompt tokens |
+|---:|---:|---:|---:|
+| 4K | 7,321.7 | 2.65 s | 19,390 |
+| 8K | 10,092.3 | 3.95 s | 39,870 |
+| 16K | 7,626.0 | 11.44 s | 87,214 |
+| 32K | 5,196.1 | 35.70 s | 185,518 |
+| 64K | 3,074.9 | 124.27 s | 382,126 |
+| 128K | 1,304.4 | 618.25 s | 806,414 |
 
 ## Validation
 
