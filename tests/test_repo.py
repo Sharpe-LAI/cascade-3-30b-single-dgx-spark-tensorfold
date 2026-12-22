@@ -222,7 +222,7 @@ class RepositoryTests(unittest.TestCase):
     def test_offline_bundle_roundtrip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            revision = "984a587ffbf8447c80691516026e51fbd80ca9b8"
+            revision = "d720a9d3bb238370426bed98c55678220b27a8ce"
             cache = root / "hf"
             repository = cache / "hub/models--sharpe-nl--Nemotron-Labs-Cascade-3-30B-A3B-NVFP4"
             snapshot = repository / "snapshots" / revision
@@ -333,7 +333,7 @@ raise SystemExit(1)
     def test_offline_bundle_preserves_symlinks(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            revision = "984a587ffbf8447c80691516026e51fbd80ca9b8"
+            revision = "d720a9d3bb238370426bed98c55678220b27a8ce"
             cache = root / "hf"
             repository = cache / "hub/models--sharpe-nl--Nemotron-Labs-Cascade-3-30B-A3B-NVFP4"
             blobs = repository / "blobs"
@@ -485,7 +485,7 @@ raise SystemExit(1)
     def test_prepare_cache_dir_override(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            revision = "984a587ffbf8447c80691516026e51fbd80ca9b8"
+            revision = "d720a9d3bb238370426bed98c55678220b27a8ce"
             cache = root / "custom-cache"
             snapshot = cache / "hub/models--sharpe-nl--Nemotron-Labs-Cascade-3-30B-A3B-NVFP4/snapshots" / revision
             snapshot.mkdir(parents=True)
@@ -518,7 +518,7 @@ raise SystemExit(1)
     def test_prepare_download_interrupt_message(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            revision = "984a587ffbf8447c80691516026e51fbd80ca9b8"
+            revision = "d720a9d3bb238370426bed98c55678220b27a8ce"
             cache = root / "cache"
             snapshot = cache / "hub/models--sharpe-nl--Nemotron-Labs-Cascade-3-30B-A3B-NVFP4/snapshots" / revision
             snapshot.mkdir(parents=True)
@@ -825,7 +825,7 @@ raise SystemExit(1)
         # image build when Docker is present, instead of refusing outright.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            revision = "984a587ffbf8447c80691516026e51fbd80ca9b8"
+            revision = "d720a9d3bb238370426bed98c55678220b27a8ce"
             cache = make_complete_model_cache(root, revision)
             bin_dir = root / "bin"
             bin_dir.mkdir()
@@ -879,7 +879,7 @@ raise SystemExit(1)
         # Without Docker the script must fail with a clear, actionable message.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            revision = "984a587ffbf8447c80691516026e51fbd80ca9b8"
+            revision = "d720a9d3bb238370426bed98c55678220b27a8ce"
             cache = make_complete_model_cache(root, revision)
             env = os.environ.copy()
             env.update(

@@ -109,7 +109,7 @@ Select another file explicitly with `MODEL_CONFIG=/path/to/file ./start.sh`.
 | Setting | Default | Notes |
 |---|---|---|
 | `MODEL_ID` | `sharpe-nl/Nemotron-Labs-Cascade-3-30B-A3B-NVFP4` | ModelOpt NVFP4 conversion of the official Cascade-3 checkpoint (see the compatibility note). |
-| `MODEL_REVISION` | `984a587ffbf8447c80691516026e51fbd80ca9b8` | Pinned snapshot; empty follows cached `main`. |
+| `MODEL_REVISION` | `d720a9d3bb238370426bed98c55678220b27a8ce` | Pinned snapshot; empty follows cached `main`. |
 | `DRAFTS` | `0` | `0` plain decode (default — no MTP head, no drafter) · `dflash2` opt-in external drafter. |
 | `DRAFTER_ID` | empty | No official Cascade-3 drafter; set only with `DRAFTS=dflash2`. |
 | `DRAFTER_REVISION` | empty | Drafter snapshot revision. |
